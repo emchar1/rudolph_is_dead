@@ -65,8 +65,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 node_a = NodePath("../Rope/RopeBase")
 node_b = NodePath("../Rudolph")
-swing_span = 0.0
-twist_span = 0.0
 
 [node name="Rudolph" parent="HangingSetup" unique_id=2047733602 instance=ExtResource("1_w5aja")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, 0)
