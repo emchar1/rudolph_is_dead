@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bpln1d4gohtd8"]
 
-[ext_resource type="PackedScene" uid="uid://dpr2ok22w7mud" path="res://scenes/rudolph.tscn" id="1_w5aja"]
-[ext_resource type="PackedScene" uid="uid://cjx5s5ylfyx1o" path="res://scenes/rope.tscn" id="2_onqr8"]
-[ext_resource type="PackedScene" uid="uid://c14w06tl2gqrf" path="res://scenes/mouse_control.tscn" id="3_ycayy"]
+[ext_resource type="PackedScene" uid="uid://c14w06tl2gqrf" path="res://scenes/mouse_control.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cjx5s5ylfyx1o" path="res://scenes/rope.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dpr2ok22w7mud" path="res://scenes/rudolph.tscn" id="3_tbgi4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jpsmn"]
 
@@ -26,7 +26,7 @@ size = Vector3(0.5, 0.5, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
 size = Vector3(0.5, 0.5, 0.5)
 
-[node name="GameScene" type="Node3D" unique_id=996749517]
+[node name="Main" type="Node3D" unique_id=996749517]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1510756209]
 environment = SubResource("Environment_u3pco")
@@ -37,7 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1699498847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 6)
 
-[node name="MouseControl" parent="." unique_id=828760756 instance=ExtResource("3_ycayy")]
+[node name="MouseControl" parent="." unique_id=828760756 instance=ExtResource("1_sugp2")]
 
 [node name="HangingSetup" type="Node3D" parent="." unique_id=2024776934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -58,7 +58,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 node_a = NodePath("../Anchor")
 node_b = NodePath("../Rope/RopeAnchor")
 
-[node name="Rope" parent="HangingSetup" unique_id=1020221828 instance=ExtResource("2_onqr8")]
+[node name="Rope" parent="HangingSetup" unique_id=1020221828 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 
 [node name="RudlophJoint3D" type="ConeTwistJoint3D" parent="HangingSetup" unique_id=1383746003]
@@ -66,7 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 node_a = NodePath("../Rope/RopeBase")
 node_b = NodePath("../Rudolph")
 
-[node name="Rudolph" parent="HangingSetup" unique_id=2047733602 instance=ExtResource("1_w5aja")]
+[node name="Rudolph" parent="HangingSetup" unique_id=2047733602 instance=ExtResource("3_tbgi4")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, 0)
 
 [editable path="HangingSetup/Rope"]
