@@ -3,7 +3,7 @@ class_name MouseControl
 
 # PROPERTIES
 
-signal did_hit_rudolph
+signal did_hit_rudolph(hit_stop_duration: float)
 const HIT_COOLDOWN = 0.25
 
 @export var force_strength := 0.1
@@ -26,14 +26,16 @@ func _physics_process(delta: float) -> void:
 		get_viewport().get_mouse_position()
 	)
 	
-	apply_force(delta)
+	_apply_force(delta)
 
 
-func apply_force(delta: float) -> void:
+# HELPER FUNCTIONS
+
+func _apply_force(delta: float) -> void:
 	if can_hit:
 		return
 	
-	var hit := get_mouse_hit()
+	var hit := _get_mouse_hit()
 	var motion := _mouse_delta
 	_mouse_delta = Vector2.ZERO
 	
@@ -62,13 +64,16 @@ func apply_force(delta: float) -> void:
 	else:
 		body.apply_central_force(force)
 	
-	did_hit_rudolph.emit()
+	# Emit signal and allow another hit
+	var hit_stop_duration := _calculate_hit_stop(force)
+	did_hit_rudolph.emit(hit_stop_duration)
+	
 	can_hit = true
 	await get_tree().create_timer(HIT_COOLDOWN).timeout
 	can_hit = false
 
 
-func get_mouse_hit() -> Dictionary:
+func _get_mouse_hit() -> Dictionary:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return {}
@@ -80,3 +85,15 @@ func get_mouse_hit() -> Dictionary:
 	
 	var query := PhysicsRayQueryParameters3D.create(origin, end)
 	return get_world_3d().direct_space_state.intersect_ray(query)
+
+
+func _calculate_hit_stop(force: Vector3) -> float:
+	var strength := force.length()
+	var min_stop := 0.03
+	var max_stop := 0.5
+	var max_force := 15000.0
+	
+	var intensity := clampf(strength / max_force, 0.0, 1.0)
+	intensity = pow(intensity, 0.7)
+	
+	return lerpf(min_stop, max_stop, intensity)
