@@ -278,6 +278,7 @@ node_a = NodePath("..")
 node_b = NodePath("../Head")
 
 [node name="Head" type="RigidBody3D" parent="." unique_id=1960807263]
+mass = 8.0
 
 [node name="LEar" type="MeshInstance3D" parent="Head" unique_id=1549925019]
 transform = Transform3D(0.68243754, -0.39400545, 0.61566156, 0.5000001, 0.8660255, 0, -0.5331786, 0.30783078, 0.7880109, -0.4, 0.9, 0.6)
@@ -355,13 +356,14 @@ mesh = SubResource("CapsuleMesh_onqr8")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_u3pco")
 
-[node name="BodyJoint3D" type="ConeTwistJoint3D" parent="." unique_id=449738608]
+[node name="BodyJoint3D" type="ConeTwistJoint3D" parent="." unique_id=1761127162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 node_a = NodePath("../Head")
 node_b = NodePath("../Body")
 
 [node name="Body" type="RigidBody3D" parent="." unique_id=580528096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35, 0)
+mass = 25.0
 
 [node name="Torso" type="MeshInstance3D" parent="Body" unique_id=639084632]
 mesh = SubResource("CapsuleMesh_2lmhc")
@@ -391,6 +393,7 @@ exclude_nodes_from_collision = false
 
 [node name="LArm" type="RigidBody3D" parent="." unique_id=1608779479]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.9, -0.7)
+mass = 2.0
 
 [node name="Socket" type="MeshInstance3D" parent="LArm" unique_id=289963374]
 mesh = SubResource("SphereMesh_2lmhc")
@@ -409,6 +412,7 @@ mesh = SubResource("CylinderMesh_lb7rc")
 
 [node name="RArm" type="RigidBody3D" parent="." unique_id=1278601262]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.9, 0.7)
+mass = 2.0
 
 [node name="Socket" type="MeshInstance3D" parent="RArm" unique_id=1983476937]
 mesh = SubResource("SphereMesh_2lmhc")
@@ -439,6 +443,7 @@ exclude_nodes_from_collision = false
 
 [node name="LLeg" type="RigidBody3D" parent="." unique_id=1735076302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -0.7)
+mass = 3.0
 
 [node name="Socket" type="MeshInstance3D" parent="LLeg" unique_id=1029643230]
 mesh = SubResource("SphereMesh_4ospn")
@@ -457,6 +462,7 @@ mesh = SubResource("CylinderMesh_i2m3l")
 
 [node name="RLeg" type="RigidBody3D" parent="." unique_id=1859892353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0.7)
+mass = 3.0
 
 [node name="Socket" type="MeshInstance3D" parent="RLeg" unique_id=1324051922]
 mesh = SubResource("SphereMesh_4ospn")
