@@ -3,11 +3,15 @@ class_name MouseControl
 
 # PROPERTIES
 
+signal did_hit_rudolph
+const HIT_COOLDOWN = 0.25
+
 @export var force_strength := 0.1
 @export var ray_length := 1000.0
 @export var apply_at_hit_point := true
 
 var _mouse_delta := Vector2.ZERO
+var can_hit: bool = false
 
 
 # FUNCTIONS
@@ -18,6 +22,17 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	mouse_sprite.position = GameState.map_2d_to_3d(
+		get_viewport().get_mouse_position()
+	)
+	
+	apply_force(delta)
+
+
+func apply_force(delta: float) -> void:
+	if can_hit:
+		return
+	
 	var hit := get_mouse_hit()
 	var motion := _mouse_delta
 	_mouse_delta = Vector2.ZERO
@@ -46,6 +61,11 @@ func _physics_process(delta: float) -> void:
 		body.apply_force(force, hit_pos - body.global_position)
 	else:
 		body.apply_central_force(force)
+	
+	did_hit_rudolph.emit()
+	can_hit = true
+	await get_tree().create_timer(HIT_COOLDOWN).timeout
+	can_hit = false
 
 
 func get_mouse_hit() -> Dictionary:
