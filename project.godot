@@ -26,7 +26,11 @@ window/stretch/aspect="expand"
 
 [physics]
 
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=16
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/simulation/velocity_steps=50
+jolt_physics_3d/simulation/position_steps=25
 
 [rendering]
 

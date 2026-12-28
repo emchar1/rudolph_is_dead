@@ -35,16 +35,15 @@ environment = SubResource("Environment_u3pco")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1699498847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 6)
 
 [node name="MouseControl" parent="." unique_id=828760756 instance=ExtResource("3_ycayy")]
-force_strength = 10.0
 
 [node name="HangingSetup" type="Node3D" parent="." unique_id=2024776934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Anchor" type="StaticBody3D" parent="HangingSetup" unique_id=1491316904]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 collision_layer = 2
 collision_mask = 0
 
@@ -55,12 +54,12 @@ mesh = SubResource("BoxMesh_u3pco")
 shape = SubResource("BoxShape3D_u3pco")
 
 [node name="RopeJoint3D" type="PinJoint3D" parent="HangingSetup" unique_id=334973193]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 node_a = NodePath("../Anchor")
 node_b = NodePath("../Rope/RopeAnchor")
 
 [node name="Rope" parent="HangingSetup" unique_id=1020221828 instance=ExtResource("2_onqr8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 
 [node name="RudlophJoint3D" type="ConeTwistJoint3D" parent="HangingSetup" unique_id=1383746003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
