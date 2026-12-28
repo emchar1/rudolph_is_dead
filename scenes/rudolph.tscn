@@ -1,0 +1,480 @@
+[gd_scene format=3 uid="uid://dpr2ok22w7mud"]
+
+[ext_resource type="Script" uid="uid://das5lvfejwrvd" path="res://scripts/rudolph.gd" id="1_4ospn"]
+[ext_resource type="Shader" uid="uid://ypyak3nxyj6u" path="res://shaders/sack_boy.gdshader" id="1_jta7t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8tyvm"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="PrismMesh" id="PrismMesh_4tab5"]
+material = SubResource("ShaderMaterial_8tyvm")
+size = Vector3(0.6, 0.4, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u3pco"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.76862746, 0.58431375, 0.47843137, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="PrismMesh" id="PrismMesh_8tyvm"]
+material = SubResource("ShaderMaterial_u3pco")
+size = Vector3(0.4, 0.3, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ux1qv"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="PrismMesh" id="PrismMesh_n4x87"]
+material = SubResource("ShaderMaterial_ux1qv")
+size = Vector3(0.6, 0.8, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jmk0b"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.76862746, 0.58431375, 0.47843137, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="PrismMesh" id="PrismMesh_ux1qv"]
+material = SubResource("ShaderMaterial_jmk0b")
+size = Vector3(0.4, 0.7, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lko8m"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.21176471, 0.11764706, 0.09019608, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2lmhc"]
+material = SubResource("ShaderMaterial_lko8m")
+top_radius = 0.1
+bottom_radius = 0.08
+height = 0.3
+radial_segments = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ospn"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u3pco"]
+material = SubResource("ShaderMaterial_4ospn")
+height = 1.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_avmxy"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(1, 1, 1, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_u3pco"]
+material = SubResource("ShaderMaterial_avmxy")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1xxtj"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_lb7rc"]
+material = SubResource("ShaderMaterial_1xxtj")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n8cep"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.76862746, 0.58431375, 0.47843137, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_jpsmn"]
+material = SubResource("ShaderMaterial_n8cep")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jta7t"]
+albedo_color = Color(1, 0, 0, 1)
+metallic = 0.64
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.99694544, 6.2329323e-06, 1.540184e-06, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_jta7t")
+radius = 0.1
+height = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kbcp5"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0, 0, 0, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onqr8"]
+material = SubResource("ShaderMaterial_kbcp5")
+radius = 0.05
+height = 0.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u3pco"]
+height = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlo32"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2lmhc"]
+material = SubResource("ShaderMaterial_vlo32")
+radius = 0.6
+height = 1.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4tab5"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.76862746, 0.58431375, 0.47843137, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_47650"]
+material = SubResource("ShaderMaterial_4tab5")
+height = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4x87"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4tab5"]
+material = SubResource("ShaderMaterial_n4x87")
+radius = 0.15
+height = 0.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lb7rc"]
+radius = 0.6
+height = 1.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_47650"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_2lmhc"]
+material = SubResource("ShaderMaterial_47650")
+radius = 0.15
+height = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lb7rc"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(0.47843137, 0.29411766, 0.24705882, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("ShaderMaterial_lb7rc")
+top_radius = 0.1
+bottom_radius = 0.2
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
+height = 1.0
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.25
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_jpsmn")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_4ospn"]
+material = SubResource("ShaderMaterial_47650")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n8cep"]
+material = SubResource("ShaderMaterial_lb7rc")
+top_radius = 0.15
+bottom_radius = 0.2
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qv322"]
+height = 1.0
+radius = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i2m3l"]
+material = SubResource("StandardMaterial3D_jpsmn")
+top_radius = 0.2
+bottom_radius = 0.25
+height = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Rudolph" type="RigidBody3D" unique_id=1763071470]
+script = ExtResource("1_4ospn")
+
+[node name="HeadJoint3D" type="ConeTwistJoint3D" parent="." unique_id=1221567871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+node_a = NodePath("..")
+node_b = NodePath("../Head")
+swing_span = 0.0
+twist_span = 0.0
+
+[node name="Head" type="RigidBody3D" parent="." unique_id=1960807263]
+
+[node name="LEar" type="MeshInstance3D" parent="Head" unique_id=1549925019]
+transform = Transform3D(0.68243754, -0.39400545, 0.61566156, 0.5000001, 0.8660255, 0, -0.5331786, 0.30783078, 0.7880109, -0.4, 0.9, 0.6)
+mesh = SubResource("PrismMesh_4tab5")
+
+[node name="Inner" type="MeshInstance3D" parent="Head/LEar" unique_id=237163802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.01)
+mesh = SubResource("PrismMesh_8tyvm")
+
+[node name="Bottom" type="MeshInstance3D" parent="Head/LEar" unique_id=1594113267]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("PrismMesh_n4x87")
+
+[node name="Inner" type="MeshInstance3D" parent="Head/LEar/Bottom" unique_id=500778241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.01)
+mesh = SubResource("PrismMesh_ux1qv")
+
+[node name="REar" type="MeshInstance3D" parent="Head" unique_id=1030763837]
+transform = Transform3D(0.68243754, -0.39400545, -0.61566156, 0.5000001, 0.8660255, 0, 0.5331786, -0.30783078, 0.7880109, -0.4, 0.9, -0.6)
+mesh = SubResource("PrismMesh_4tab5")
+
+[node name="Inner" type="MeshInstance3D" parent="Head/REar" unique_id=1188230323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.01)
+mesh = SubResource("PrismMesh_8tyvm")
+
+[node name="Bottom" type="MeshInstance3D" parent="Head/REar" unique_id=732536867]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("PrismMesh_n4x87")
+
+[node name="Inner" type="MeshInstance3D" parent="Head/REar/Bottom" unique_id=493915646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.01)
+mesh = SubResource("PrismMesh_ux1qv")
+
+[node name="LAntler" type="MeshInstance3D" parent="Head" unique_id=577771283]
+transform = Transform3D(0.804721, 0.5908899, -0.05721225, -0.5516625, 0.70871925, -0.43975583, -0.21929987, 0.3854426, 0.8962931, 0.41355914, 0.38676614, 0.21451536)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="RAntler" type="MeshInstance3D" parent="Head" unique_id=1760725306]
+transform = Transform3D(0.7699995, 0.63540703, -0.057951793, -0.551645, 0.70861924, 0.43993914, 0.3206062, -0.30678415, 0.8961557, 0.414, 0.387, -0.215)
+mesh = SubResource("CylinderMesh_2lmhc")
+
+[node name="Skull" type="MeshInstance3D" parent="Head" unique_id=1372998618]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_u3pco")
+
+[node name="LEye" type="MeshInstance3D" parent="Head" unique_id=1652318717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -0.35)
+mesh = SubResource("SphereMesh_u3pco")
+
+[node name="EyeBall" type="MeshInstance3D" parent="Head/LEye" unique_id=945319914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.05, -0.1)
+mesh = SubResource("SphereMesh_lb7rc")
+
+[node name="REye" type="MeshInstance3D" parent="Head" unique_id=1703460262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0.35)
+mesh = SubResource("SphereMesh_u3pco")
+
+[node name="EyeBall" type="MeshInstance3D" parent="Head/REye" unique_id=1261039876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.05, 0.1)
+mesh = SubResource("SphereMesh_lb7rc")
+
+[node name="Face" type="MeshInstance3D" parent="Head" unique_id=1546583370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.17288119, 0)
+mesh = SubResource("SphereMesh_jpsmn")
+
+[node name="Nose" type="MeshInstance3D" parent="Head/Face" unique_id=1059451519]
+transform = Transform3D(-0.34202012, -0.9396926, 0, 0.9396926, -0.34202012, 0, 0, 0, 1, 0.3, 0.05, 0)
+mesh = SubResource("CapsuleMesh_lb7rc")
+
+[node name="Mouth" type="MeshInstance3D" parent="Head/Face" unique_id=449523131]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.110878885, -0.15544528, 0)
+mesh = SubResource("CapsuleMesh_onqr8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head" unique_id=1503447952]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_u3pco")
+
+[node name="BodyJoint3D" type="ConeTwistJoint3D" parent="." unique_id=449738608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+node_a = NodePath("../Head")
+node_b = NodePath("../Body")
+
+[node name="Body" type="RigidBody3D" parent="." unique_id=580528096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.35, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Body" unique_id=639084632]
+mesh = SubResource("CapsuleMesh_2lmhc")
+
+[node name="Belly" type="MeshInstance3D" parent="Body/Torso" unique_id=1755052370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+mesh = SubResource("CapsuleMesh_47650")
+
+[node name="Tail" type="MeshInstance3D" parent="Body" unique_id=734920777]
+transform = Transform3D(0.57357645, -0.81915206, 0, 0.81915206, 0.57357645, 0, 0, 0, 1, -0.6, -0.3, 0)
+mesh = SubResource("CapsuleMesh_4tab5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1255883483]
+shape = SubResource("CapsuleShape3D_lb7rc")
+
+[node name="LArmJoint3D" type="ConeTwistJoint3D" parent="." unique_id=1780864695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, -0.7)
+node_a = NodePath("../Body")
+node_b = NodePath("../LArm")
+exclude_nodes_from_collision = false
+
+[node name="RArmJoint3D" type="ConeTwistJoint3D" parent="." unique_id=768890960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0.7)
+node_a = NodePath("../Body")
+node_b = NodePath("../RArm")
+exclude_nodes_from_collision = false
+
+[node name="LArm" type="RigidBody3D" parent="." unique_id=1608779479]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.9, -0.7)
+
+[node name="Socket" type="MeshInstance3D" parent="LArm" unique_id=289963374]
+mesh = SubResource("SphereMesh_2lmhc")
+
+[node name="Limb" type="MeshInstance3D" parent="LArm" unique_id=1121705886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LArm" unique_id=1557018586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="Hoof" type="MeshInstance3D" parent="LArm" unique_id=285998817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, 0)
+mesh = SubResource("CylinderMesh_lb7rc")
+
+[node name="RArm" type="RigidBody3D" parent="." unique_id=1278601262]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.9, 0.7)
+
+[node name="Socket" type="MeshInstance3D" parent="RArm" unique_id=1983476937]
+mesh = SubResource("SphereMesh_2lmhc")
+
+[node name="Limb" type="MeshInstance3D" parent="RArm" unique_id=431354785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RArm" unique_id=554937361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="Hoof" type="MeshInstance3D" parent="RArm" unique_id=1277704432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, 0)
+mesh = SubResource("CylinderMesh_lb7rc")
+
+[node name="LLegJoint3D" type="ConeTwistJoint3D" parent="." unique_id=1705901497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -0.65)
+node_a = NodePath("../Body")
+node_b = NodePath("../LLeg")
+exclude_nodes_from_collision = false
+
+[node name="RLegJoint3D" type="ConeTwistJoint3D" parent="." unique_id=728081594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0.65)
+node_a = NodePath("../Body")
+node_b = NodePath("../RLeg")
+exclude_nodes_from_collision = false
+
+[node name="LLeg" type="RigidBody3D" parent="." unique_id=1735076302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -0.7)
+
+[node name="Socket" type="MeshInstance3D" parent="LLeg" unique_id=1029643230]
+mesh = SubResource("SphereMesh_4ospn")
+
+[node name="Limb" type="MeshInstance3D" parent="LLeg" unique_id=979532209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_n8cep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LLeg" unique_id=1739725275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("CylinderShape3D_qv322")
+
+[node name="Hoof" type="MeshInstance3D" parent="LLeg" unique_id=58959885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+mesh = SubResource("CylinderMesh_i2m3l")
+
+[node name="RLeg" type="RigidBody3D" parent="." unique_id=1859892353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0.7)
+
+[node name="Socket" type="MeshInstance3D" parent="RLeg" unique_id=1324051922]
+mesh = SubResource("SphereMesh_4ospn")
+
+[node name="Limb" type="MeshInstance3D" parent="RLeg" unique_id=535420474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_n8cep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RLeg" unique_id=1489832138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("CylinderShape3D_qv322")
+
+[node name="Hoof" type="MeshInstance3D" parent="RLeg" unique_id=331607135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+mesh = SubResource("CylinderMesh_i2m3l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2145130179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_u3pco")

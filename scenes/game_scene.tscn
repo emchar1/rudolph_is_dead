@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bpln1d4gohtd8"]
+
+[ext_resource type="PackedScene" uid="uid://dpr2ok22w7mud" path="res://scenes/rudolph.tscn" id="1_w5aja"]
+[ext_resource type="PackedScene" uid="uid://cjx5s5ylfyx1o" path="res://scenes/rope.tscn" id="2_onqr8"]
+[ext_resource type="PackedScene" uid="uid://c14w06tl2gqrf" path="res://scenes/mouse_control.tscn" id="3_ycayy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jpsmn"]
+
+[sub_resource type="Sky" id="Sky_lb7rc"]
+sky_material = SubResource("ProceduralSkyMaterial_jpsmn")
+
+[sub_resource type="Environment" id="Environment_u3pco"]
+background_mode = 2
+sky = SubResource("Sky_lb7rc")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
+albedo_color = Color(0.7539839, 0.75398386, 0.75398386, 1)
+metallic = 0.87
+roughness = 0.52
+
+[sub_resource type="BoxMesh" id="BoxMesh_u3pco"]
+material = SubResource("StandardMaterial3D_lb7rc")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="GameScene" type="Node3D" unique_id=996749517]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1510756209]
+environment = SubResource("Environment_u3pco")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=655054215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1699498847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="MouseControl" parent="." unique_id=828760756 instance=ExtResource("3_ycayy")]
+force_strength = 10.0
+
+[node name="HangingSetup" type="Node3D" parent="." unique_id=2024776934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Anchor" type="StaticBody3D" parent="HangingSetup" unique_id=1491316904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HangingSetup/Anchor" unique_id=667755555]
+mesh = SubResource("BoxMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HangingSetup/Anchor" unique_id=1106089311]
+shape = SubResource("BoxShape3D_u3pco")
+
+[node name="RopeJoint3D" type="PinJoint3D" parent="HangingSetup" unique_id=334973193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+node_a = NodePath("../Anchor")
+node_b = NodePath("../Rope/RopeAnchor")
+
+[node name="Rope" parent="HangingSetup" unique_id=1020221828 instance=ExtResource("2_onqr8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="RudlophJoint3D" type="ConeTwistJoint3D" parent="HangingSetup" unique_id=1383746003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+node_a = NodePath("../Rope/RopeBase")
+node_b = NodePath("../Rudolph")
+swing_span = 0.0
+twist_span = 0.0
+
+[node name="Rudolph" parent="HangingSetup" unique_id=2047733602 instance=ExtResource("1_w5aja")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, 0)
+
+[editable path="HangingSetup/Rope"]

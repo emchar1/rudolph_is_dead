@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://cjx5s5ylfyx1o"]
+
+[ext_resource type="Script" uid="uid://cb1qqywkanvkl" path="res://scripts/rope.gd" id="1_ghbyf"]
+[ext_resource type="Shader" uid="uid://mbwmskv306as" path="res://scripts/rope.gdshader" id="1_icxtj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lb7rc"]
+render_priority = 0
+shader = ExtResource("1_icxtj")
+shader_parameter/rope_color = Color(1, 1, 1, 1)
+shader_parameter/twist = 8.166000340385
+shader_parameter/strands = 3.0
+shader_parameter/fiber_detail = 0.35
+shader_parameter/relief = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
+material = SubResource("ShaderMaterial_lb7rc")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u3pco"]
+height = 0.2
+radius = 0.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Rope" type="RigidBody3D" unique_id=1020221828 groups=["rope"]]
+script = ExtResource("1_ghbyf")
+
+[node name="PinJoint3D" type="ConeTwistJoint3D" parent="." unique_id=1868098378]
+node_a = NodePath("..")
+node_b = NodePath("../RopeAnchor")
+
+[node name="RopeAnchor" type="RigidBody3D" parent="." unique_id=1387045414 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RopeAnchor" unique_id=1998215552]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RopeAnchor" unique_id=944184604]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D2" type="ConeTwistJoint3D" parent="." unique_id=503889950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+node_a = NodePath("../RopeAnchor")
+node_b = NodePath("../Segment2")
+
+[node name="Segment2" type="RigidBody3D" parent="." unique_id=1070385232 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment2" unique_id=1980341066]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment2" unique_id=512317252]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D3" type="ConeTwistJoint3D" parent="." unique_id=1878427355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+node_a = NodePath("../Segment2")
+node_b = NodePath("../Segment3")
+
+[node name="Segment3" type="RigidBody3D" parent="." unique_id=1400741238 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment3" unique_id=1358897514]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment3" unique_id=1734086625]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D4" type="ConeTwistJoint3D" parent="." unique_id=175211722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+node_a = NodePath("../Segment3")
+node_b = NodePath("../Segment4")
+
+[node name="Segment4" type="RigidBody3D" parent="." unique_id=692892683 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment4" unique_id=547509459]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment4" unique_id=1358947945]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D5" type="ConeTwistJoint3D" parent="." unique_id=1323232373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+node_a = NodePath("../Segment4")
+node_b = NodePath("../Segment5")
+
+[node name="Segment5" type="RigidBody3D" parent="." unique_id=2030394057 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment5" unique_id=456633785]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment5" unique_id=597045546]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D6" type="ConeTwistJoint3D" parent="." unique_id=811018587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+node_a = NodePath("../Segment5")
+node_b = NodePath("../Segment6")
+
+[node name="Segment6" type="RigidBody3D" parent="." unique_id=895483539 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment6" unique_id=1800433016]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment6" unique_id=1763159336]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D7" type="ConeTwistJoint3D" parent="." unique_id=1584230751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+node_a = NodePath("../Segment6")
+node_b = NodePath("../Segment7")
+
+[node name="Segment7" type="RigidBody3D" parent="." unique_id=1012121506 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment7" unique_id=713708518]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment7" unique_id=2082349954]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D8" type="ConeTwistJoint3D" parent="." unique_id=189574221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 0)
+node_a = NodePath("../Segment7")
+node_b = NodePath("../Segment8")
+
+[node name="Segment8" type="RigidBody3D" parent="." unique_id=316377375 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment8" unique_id=1471657607]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment8" unique_id=1469933314]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D9" type="ConeTwistJoint3D" parent="." unique_id=809096728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+node_a = NodePath("../Segment8")
+node_b = NodePath("../Segment9")
+
+[node name="Segment9" type="RigidBody3D" parent="." unique_id=1383595337 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment9" unique_id=42253719]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment9" unique_id=15618782]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D10" type="ConeTwistJoint3D" parent="." unique_id=1212247686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)
+node_a = NodePath("../Segment9")
+node_b = NodePath("../Segment10")
+
+[node name="Segment10" type="RigidBody3D" parent="." unique_id=533207365 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment10" unique_id=519673736]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment10" unique_id=1050229961]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D11" type="ConeTwistJoint3D" parent="." unique_id=680603431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+node_a = NodePath("../Segment10")
+node_b = NodePath("../Segment11")
+
+[node name="Segment11" type="RigidBody3D" parent="." unique_id=1776802861 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment11" unique_id=1430575529]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment11" unique_id=1848631634]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D12" type="ConeTwistJoint3D" parent="." unique_id=1022087504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2, 0)
+node_a = NodePath("../Segment11")
+node_b = NodePath("../Segment12")
+
+[node name="Segment12" type="RigidBody3D" parent="." unique_id=1653764551 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment12" unique_id=1592649300]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment12" unique_id=1233585669]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D13" type="ConeTwistJoint3D" parent="." unique_id=313839270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+node_a = NodePath("../Segment12")
+node_b = NodePath("../Segment13")
+
+[node name="Segment13" type="RigidBody3D" parent="." unique_id=1064037255 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment13" unique_id=608273384]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment13" unique_id=1303203607]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D14" type="ConeTwistJoint3D" parent="." unique_id=962290690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6, 0)
+node_a = NodePath("../Segment13")
+node_b = NodePath("../Segment14")
+
+[node name="Segment14" type="RigidBody3D" parent="." unique_id=315047771 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.7, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Segment14" unique_id=755713388]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Segment14" unique_id=122888453]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="PinJoint3D15" type="ConeTwistJoint3D" parent="." unique_id=424381822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8, 0)
+node_a = NodePath("../Segment14")
+node_b = NodePath("../RopeBase")
+
+[node name="RopeBase" type="RigidBody3D" parent="." unique_id=662828753 groups=["rope"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.9, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RopeBase" unique_id=1934773148]
+mesh = SubResource("CylinderMesh_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RopeBase" unique_id=2086047857]
+shape = SubResource("CylinderShape3D_u3pco")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=874222182]
+shape = SubResource("BoxShape3D_u3pco")

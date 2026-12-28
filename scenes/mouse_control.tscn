@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c14w06tl2gqrf"]
+
+[ext_resource type="Script" uid="uid://dwxuy5w87l45k" path="res://scripts/mouse_control.gd" id="1_kiotq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
+metallic = 0.5
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lb7rc"]
+material = SubResource("StandardMaterial3D_lb7rc")
+top_radius = 0.25
+bottom_radius = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+metallic = 0.5
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_jpsmn"]
+material = SubResource("StandardMaterial3D_jpsmn")
+radius = 0.25
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lmhc"]
+metallic = 0.5
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_u3pco"]
+material = SubResource("StandardMaterial3D_2lmhc")
+radius = 0.1
+height = 0.1
+
+[node name="MouseControl" type="Node3D" unique_id=828760756]
+script = ExtResource("1_kiotq")
+
+[node name="Bat" type="MeshInstance3D" parent="." unique_id=1317240176]
+mesh = SubResource("CylinderMesh_lb7rc")
+
+[node name="Top" type="MeshInstance3D" parent="." unique_id=2138150735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("SphereMesh_jpsmn")
+
+[node name="Bottom" type="MeshInstance3D" parent="." unique_id=645020301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("SphereMesh_u3pco")
