@@ -82,6 +82,9 @@ func _apply_force(delta: float) -> void:
 	can_hit = false
 
 
+## Casts a 3D physics ray from the active camera through the mouse cursor.
+## Returns collision information for the first physics object hit,
+## or an empty dictionary if no collision occurs within ray_length.
 func _get_mouse_hit() -> Dictionary:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
@@ -96,6 +99,7 @@ func _get_mouse_hit() -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
+## Obtains the hit stop duration output from the impact force provided.
 func _calculate_hit_stop(force: Vector3) -> float:
 	var strength := force.length()
 	var min_stop := 0.03
