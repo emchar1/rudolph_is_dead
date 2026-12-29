@@ -22,10 +22,12 @@ func _impact(
 	_hit_position: Vector3,
 	hit_stop_duration: float
 ) -> void:
-	# Camera shake
-	camera_controller.shake(0.8, 75.0)
 	
 	if hit_stop_duration > 0.2:
+		# Camera shake
+		camera_controller.shake(0.8, 75.0)
+		
+		# Hit flash and juice
 		hud.flash_screen(hit_stop_duration / 2)
 		rudolph.flash_nose(hit_stop_duration)
 	
