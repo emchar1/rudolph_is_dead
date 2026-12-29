@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dgxihe1frbdgg"]
+
+[ext_resource type="Script" uid="uid://b01snrdnsl2gd" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://254hluoi3fpj" path="res://assets/images/point.png" id="2_oo0fn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
+metallic = 0.5
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oo0fn"]
+material = SubResource("StandardMaterial3D_lb7rc")
+top_radius = 0.25
+bottom_radius = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpsmn"]
+metallic = 0.5
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_5ysmq"]
+material = SubResource("StandardMaterial3D_jpsmn")
+radius = 0.25
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lmhc"]
+metallic = 0.5
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_6fi6k"]
+material = SubResource("StandardMaterial3D_2lmhc")
+radius = 0.1
+height = 0.1
+
+[node name="Hud" type="Control" unique_id=1772542350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ahhtf")
+
+[node name="FlashRect" type="ColorRect" parent="." unique_id=92347601]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MouseSprite" type="Node3D" parent="." unique_id=723344270]
+
+[node name="Bat" type="MeshInstance3D" parent="MouseSprite" unique_id=907863992]
+mesh = SubResource("CylinderMesh_oo0fn")
+
+[node name="Top" type="MeshInstance3D" parent="MouseSprite" unique_id=1437360500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("SphereMesh_5ysmq")
+
+[node name="Bottom" type="MeshInstance3D" parent="MouseSprite" unique_id=57975141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("SphereMesh_6fi6k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2131577153]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_oo0fn")

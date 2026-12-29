@@ -68,6 +68,11 @@ func _apply_force(delta: float) -> void:
 	var hit_stop_duration := _calculate_hit_stop(force)
 	did_hit_rudolph.emit(hit_stop_duration)
 	
+	if randi_range(0, 1) == 0:
+		AudioManager.play(AudioData.AudioKey.PUNCH)
+	else:
+		AudioManager.play(AudioData.AudioKey.WHACK)
+	
 	can_hit = true
 	await get_tree().create_timer(HIT_COOLDOWN).timeout
 	can_hit = false

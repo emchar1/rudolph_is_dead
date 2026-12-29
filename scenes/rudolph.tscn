@@ -197,6 +197,20 @@ material = SubResource("ShaderMaterial_n4x87")
 radius = 0.15
 height = 0.5
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2lmhc"]
+render_priority = 0
+shader = ExtResource("1_jta7t")
+shader_parameter/fabric_color = Color(1, 0.5686275, 0.75686276, 1)
+shader_parameter/knit_density = Vector2(48, 64)
+shader_parameter/thread_depth = 0.65
+shader_parameter/fuzz = 0.35
+shader_parameter/variation = 0.18
+
+[sub_resource type="TorusMesh" id="TorusMesh_lb7rc"]
+material = SubResource("ShaderMaterial_2lmhc")
+inner_radius = 0.01
+outer_radius = 0.08
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lb7rc"]
 radius = 0.6
 height = 1.75
@@ -375,6 +389,10 @@ mesh = SubResource("CapsuleMesh_47650")
 [node name="Tail" type="MeshInstance3D" parent="Body" unique_id=734920777]
 transform = Transform3D(0.57357645, -0.81915206, 0, 0.81915206, 0.57357645, 0, 0, 0, 1, -0.6, -0.3, 0)
 mesh = SubResource("CapsuleMesh_4tab5")
+
+[node name="Butthole" type="MeshInstance3D" parent="Body" unique_id=30805440]
+transform = Transform3D(-0.4694603, -0.88295364, 0, 0.88295364, -0.4694603, 0, 0, 0, 1, -0.5131782, -0.56622624, 0)
+mesh = SubResource("TorusMesh_lb7rc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1255883483]
 shape = SubResource("CapsuleShape3D_lb7rc")

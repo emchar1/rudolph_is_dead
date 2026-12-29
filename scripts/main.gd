@@ -12,6 +12,7 @@ extends Node3D
 
 func _ready() -> void:
 	mouse_control.did_hit_rudolph.connect(_shake_camera)
+	AudioManager.play_music(AudioData.Music.BGM)
 
 
 func _shake_camera(hit_stop_duration: float) -> void:
@@ -19,7 +20,7 @@ func _shake_camera(hit_stop_duration: float) -> void:
 	camera_controller.shake(0.2, 10.0)
 	
 	if hit_stop_duration > 0.2:
-		hud.flash_screen(hit_stop_duration)
+		hud.flash_screen(hit_stop_duration / 2)
 		rudolph.flash_nose(hit_stop_duration)
 	
 	# Hit stop

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cjx5s5ylfyx1o" path="res://scenes/rope.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dtl8dv746mrep" path="res://scenes/camera_controller.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dpr2ok22w7mud" path="res://scenes/rudolph.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dgxihe1frbdgg" path="res://scenes/hud.tscn" id="6_o6xl0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jpsmn"]
 
@@ -41,7 +42,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 force_strength = 2.0
 
 [node name="CameraController" parent="." unique_id=1757878680 instance=ExtResource("2_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 
 [node name="HangingSetup" type="Node3D" parent="." unique_id=2024776934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -72,5 +73,7 @@ node_b = NodePath("../Rudolph")
 
 [node name="Rudolph" parent="HangingSetup" unique_id=2047733602 instance=ExtResource("3_tbgi4")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="Hud" parent="." unique_id=1772542350 instance=ExtResource("6_o6xl0")]
 
 [editable path="HangingSetup/Rope"]
