@@ -3,8 +3,13 @@ class_name MouseControl
 
 # PROPERTIES
 
-signal did_hit_rudolph(hit_stop_duration: float)
-const HIT_COOLDOWN = 0.25
+signal did_hit_rudolph(
+	body: RigidBody3D,
+	hit_position: Vector3,
+	hit_stop_duration: float
+)
+
+const HIT_COOLDOWN = 0.1
 
 @export var force_strength := 0.1
 @export var ray_length := 1000.0
@@ -57,21 +62,20 @@ func _apply_force(delta: float) -> void:
 	
 	# Scale by delta so speed feels consistent across physics rates
 	var force := world_dir * (motion.length() / delta) * force_strength
+	var hit_pos: Vector3 = hit["position"]
 	
 	if apply_at_hit_point:
-		var hit_pos: Vector3 = hit["position"]
 		body.apply_force(force, hit_pos - body.global_position)
 	else:
 		body.apply_central_force(force)
 	
 	# Emit signal and allow another hit
 	var hit_stop_duration := _calculate_hit_stop(force)
-	did_hit_rudolph.emit(hit_stop_duration)
-	
-	if body.name == "Head":
-		AudioManager.play(AudioData.AudioKey.WHACK)
-	else:
-		AudioManager.play(AudioData.AudioKey.PUNCH)
+	did_hit_rudolph.emit(
+		body,
+		hit_pos if apply_at_hit_point else Vector3.ZERO,
+		hit_stop_duration
+	)
 	
 	can_hit = true
 	await get_tree().create_timer(HIT_COOLDOWN).timeout

@@ -11,13 +11,19 @@ extends Node3D
 # FUNCTIONS
 
 func _ready() -> void:
-	mouse_control.did_hit_rudolph.connect(_shake_camera)
+	mouse_control.did_hit_rudolph.connect(_impact)
+	mouse_control.did_hit_rudolph.connect(rudolph.impact)
+	
 	AudioManager.play_music(AudioData.Music.BGM)
 
 
-func _shake_camera(hit_stop_duration: float) -> void:
+func _impact(
+	_body: RigidBody3D,
+	_hit_position: Vector3,
+	hit_stop_duration: float
+) -> void:
 	# Camera shake
-	camera_controller.shake(0.2, 10.0)
+	camera_controller.shake(0.8, 75.0)
 	
 	if hit_stop_duration > 0.2:
 		hud.flash_screen(hit_stop_duration / 2)

@@ -27,3 +27,19 @@ func flash_nose(duration: float) -> void:
 		16.0,
 		duration
 	)
+
+
+func impact(
+	body: RigidBody3D,
+	hit_position: Vector3,
+	_hit_stop_duration: float
+) -> void:
+	play_hit_sfx(body, GameState.map_3d_to_2d(hit_position))
+
+
+func play_hit_sfx(body: RigidBody3D, sfx_pos: Vector2) -> void:
+	match body.name:
+		"Head":
+			AudioManager.play(AudioData.AudioKey.WHACK, 0, sfx_pos, true)
+		_:
+			AudioManager.play(AudioData.AudioKey.PUNCH, 0, sfx_pos, true)
