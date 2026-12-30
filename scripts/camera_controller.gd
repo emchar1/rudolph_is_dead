@@ -31,7 +31,7 @@ func _update_shake(delta: float):
 		randf_range(-shake_strength, shake_strength)
 	)
 	
-	shake_rig.position = shake_offset
+	shake_rig.position = lerp(shake_rig.position, shake_offset, delta)
 
 
 func shake(strength: float, speed: float = 5):

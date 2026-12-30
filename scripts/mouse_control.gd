@@ -6,12 +6,12 @@ class_name MouseControl
 signal did_hit_rudolph(
 	body: RigidBody3D,
 	hit_position: Vector3,
+	force_magnitude: float,
 	hit_stop_duration: float
 )
 
-const HIT_COOLDOWN = 0.1
-
 @export var force_strength := 0.1
+@export var hit_cooldown := 0.5
 @export var ray_length := 1000.0
 @export var apply_at_hit_point := true
 
@@ -47,10 +47,6 @@ func _apply_force(delta: float) -> void:
 	if hit.is_empty() or motion == Vector2.ZERO or delta <= 0.0:
 		return
 	
-	var body := hit.get("collider") as RigidBody3D
-	if body == null or body.is_in_group("rope"):
-		return
-	
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
@@ -62,7 +58,13 @@ func _apply_force(delta: float) -> void:
 	
 	# Scale by delta so speed feels consistent across physics rates
 	var force := world_dir * (motion.length() / delta) * force_strength
+	var force_magnitude := force.length()
 	var hit_pos: Vector3 = hit["position"]
+	
+	var body := hit.get("collider") as RigidBody3D
+	if body == null or body.is_in_group("rope"):
+		# Swing and a miss!
+		return
 	
 	if apply_at_hit_point:
 		body.apply_force(force, hit_pos - body.global_position)
@@ -74,11 +76,12 @@ func _apply_force(delta: float) -> void:
 	did_hit_rudolph.emit(
 		body,
 		hit_pos if apply_at_hit_point else Vector3.ZERO,
+		force_magnitude,
 		hit_stop_duration
 	)
 	
 	can_hit = true
-	await get_tree().create_timer(HIT_COOLDOWN).timeout
+	await get_tree().create_timer(hit_cooldown).timeout
 	can_hit = false
 
 

@@ -20,12 +20,13 @@ func _ready() -> void:
 func _impact(
 	_body: RigidBody3D,
 	_hit_position: Vector3,
+	_force_magnitude: float,
 	hit_stop_duration: float
 ) -> void:
 	
 	if hit_stop_duration > 0.2:
 		# Camera shake
-		camera_controller.shake(0.8, 75.0)
+		camera_controller.shake(35.0, 15.0)
 		
 		# Hit flash and juice
 		hud.flash_screen(hit_stop_duration / 2)
