@@ -87,10 +87,14 @@ func _apply_force(delta: float) -> void:
 	
 	# Emit signal and allow another hit
 	var hit_stop_duration := _calculate_hit_stop(force)
+	var damage = weapon_stats.calculate_damage(force_magnitude)
+	
+	_show_damage(damage, hit_pos)
+	
 	did_hit_rudolph.emit(
 		body,
 		hit_pos if apply_at_hit_point else Vector3.ZERO,
-		weapon_stats.calculate_damage(force_magnitude),
+		damage,
 		hit_stop_duration,
 		force_magnitude
 	)
@@ -130,3 +134,38 @@ func _calculate_hit_stop(force: Vector3) -> float:
 	var hit_stop := lerpf(min_stop, max_stop, intensity)
 	
 	return hit_stop
+
+
+func _show_damage(damage: float, hit_position: Vector3) -> void:
+	var damage_label: Label3D = Label3D.new()
+	damage_label.text = str(roundi(damage))
+	damage_label.font = GameState.CUSTOM_FONT
+	damage_label.font_size = 72
+	damage_label.outline_size = 16
+	damage_label.modulate = Color(1.0, 0.25, 0.25, 1.0)
+	damage_label.outline_modulate = Color.BLACK
+	
+	# Billboard
+	damage_label.no_depth_test = true
+	damage_label.render_priority = 100
+	damage_label.outline_render_priority = 99
+	damage_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	
+	add_child(damage_label)
+	damage_label.global_position = hit_position
+	
+	var tween_speed := 1.0
+	var tween = create_tween()
+	
+	tween.set_parallel()
+	tween.tween_property(damage_label, "modulate:a", 0.0, tween_speed)
+	tween.tween_property(damage_label, "outline_modulate:a", 0.0, tween_speed)
+	tween.tween_property(
+		damage_label,
+		"global_position",
+		hit_position + Vector3.UP * 0.35,
+		tween_speed
+	)
+	
+	await tween.finished
+	damage_label.queue_free()

@@ -2,6 +2,7 @@ extends Node
 
 # PROPERTIES
 
+const CUSTOM_FONT := preload("res://assets/fonts/HennyPenny-Regular.ttf")
 var custom_painting_texture: Texture2D
 
 
