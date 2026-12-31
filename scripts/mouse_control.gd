@@ -10,16 +10,28 @@ signal did_hit_rudolph(
 	hit_stop_duration: float
 )
 
-@export var force_strength := 0.1
-@export var hit_cooldown := 0.5
-@export var ray_length := 1000.0
-@export var apply_at_hit_point := true
+@export_range(1, 8) var weapon_damage_level := 1
+@export_range(1, 8) var weapon_speed_level := 1
+@export_range(1, 8) var weapon_crit_rate_level := 1
 
+var ray_length := 1000.0
+var apply_at_hit_point := true
+
+# DEBUG: - Testing only
+@onready var mouse_sprite = $MouseSprite
+
+var weapon_stats := WeaponStats.new()
 var _mouse_delta := Vector2.ZERO
 var can_hit: bool = false
 
 
 # FUNCTIONS
+
+func _ready() -> void:
+	weapon_stats.damage_level = weapon_damage_level
+	weapon_stats.speed_level = weapon_speed_level
+	weapon_stats.crit_rate_level = weapon_crit_rate_level
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -57,7 +69,8 @@ func _apply_force(delta: float) -> void:
 	var world_dir := (right * motion.x - up * motion.y).normalized()
 	
 	# Scale by delta so speed feels consistent across physics rates
-	var force := world_dir * (motion.length() / delta) * force_strength
+	var mouse_speed := motion.length() / delta
+	var force := world_dir * mouse_speed * weapon_stats.get_damage_force()
 	var force_magnitude := force.length()
 	var hit_pos: Vector3 = hit["position"]
 	
@@ -81,7 +94,7 @@ func _apply_force(delta: float) -> void:
 	)
 	
 	can_hit = true
-	await get_tree().create_timer(hit_cooldown).timeout
+	await get_tree().create_timer(weapon_stats.get_hit_cooldown()).timeout
 	can_hit = false
 
 
@@ -112,4 +125,6 @@ func _calculate_hit_stop(force: Vector3) -> float:
 	var intensity := clampf(strength / max_force, 0.0, 1.0)
 	intensity = pow(intensity, 0.7)
 	
-	return lerpf(min_stop, max_stop, intensity)
+	var hit_stop := lerpf(min_stop, max_stop, intensity)
+	
+	return hit_stop
