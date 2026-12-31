@@ -1,5 +1,9 @@
 extends Node
 
+# PROPERTIES
+
+var custom_painting_texture: Texture2D
+
 
 # FUNCTIONS
 

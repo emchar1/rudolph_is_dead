@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://d3jlnsyu7okaj"]
+
+[ext_resource type="Script" uid="uid://wafe5uxwnv51" path="res://scripts/drawing_scene.gd" id="1_5unyn"]
+[ext_resource type="Script" uid="uid://b2ncqlx4d0osj" path="res://scripts/drawing_canvas.gd" id="1_dpmcr"]
+
+[node name="DrawingScene" type="Control" unique_id=343889181]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5unyn")
+
+[node name="DrawingCanvas" type="TextureRect" parent="." unique_id=904020437]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dpmcr")
+brush_color = Color(1, 0, 0.3137255, 1)
+brush_size = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2125596154]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -117.0
+offset_top = -66.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ClearButton" type="Button" parent="VBoxContainer" unique_id=12997351]
+layout_mode = 2
+text = "Clear Drawing"
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=630919949]
+layout_mode = 2
+text = "Play Game"
+
+[connection signal="pressed" from="VBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_button_pressed"]
