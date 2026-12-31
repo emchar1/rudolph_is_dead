@@ -22,6 +22,18 @@ const DAMAGE_TIERS := [
 	{"force": 8.0, "min": 50, "max": 80}
 ]
 
+# Lower/upper bounds of force_magnitudes by dmg level taken from sample data.
+const FORCE_BOUNDS := [
+	Vector2(152, 953),
+	Vector2(364, 2165),
+	Vector2(2127, 6174),
+	Vector2(2889, 12536),
+	Vector2(3788, 20637),
+	Vector2(9854, 54966),
+	Vector2(11617, 71533),
+	Vector2(15021, 123372),
+]
+
 
 # LEVEL FUNCTIONS
 
@@ -42,11 +54,32 @@ func increment_crit_rate(amount: int) -> void:
 func get_damage_force() -> float:
 	return DAMAGE_TIERS[damage_level - 1]["force"]
 
+
 func get_damage_min() -> int:
 	return DAMAGE_TIERS[damage_level - 1]["min"]
 
+
 func get_damage_max() -> int:
 	return DAMAGE_TIERS[damage_level - 1]["max"]
+
+
+## Calculates HP Damage based on force applied from the mouse input.
+## normalized_intensity = log(force / low_force) / log(high_force / low_force)
+## damage = lerp(min_damage, max_damage, clamp(t, 0, 1))
+func calculate_damage(magnitude: float) -> float:
+	var index := damage_level - 1
+	var tier: Dictionary = DAMAGE_TIERS[index]
+	var bounds: Vector2 = FORCE_BOUNDS[index]
+	
+	var normalized_intensity := (
+		log(maxf(magnitude, bounds.x) / bounds.x) 
+		/
+		log(bounds.y / bounds.x)
+	)
+	
+	var intensity := clampf(normalized_intensity, 0.0, 1.0)
+	
+	return lerpf(float(tier["min"]), float(tier["max"]), intensity)
 
 
 # ATTACK SPEED FUNCTIONS

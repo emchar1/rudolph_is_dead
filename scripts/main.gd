@@ -20,8 +20,9 @@ func _ready() -> void:
 func _impact(
 	_body: RigidBody3D,
 	_hit_position: Vector3,
-	_force_magnitude: float,
-	hit_stop_duration: float
+	_damage: float,
+	hit_stop_duration: float,
+	_force_magnitude: float
 ) -> void:
 	
 	if hit_stop_duration > 0.2:

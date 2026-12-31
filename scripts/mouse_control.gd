@@ -6,8 +6,9 @@ class_name MouseControl
 signal did_hit_rudolph(
 	body: RigidBody3D,
 	hit_position: Vector3,
-	force_magnitude: float,
-	hit_stop_duration: float
+	damage: float,
+	hit_stop_duration: float,
+	force_magnitude: float
 )
 
 @export_range(1, 8) var weapon_damage_level := 1
@@ -89,8 +90,9 @@ func _apply_force(delta: float) -> void:
 	did_hit_rudolph.emit(
 		body,
 		hit_pos if apply_at_hit_point else Vector3.ZERO,
-		force_magnitude,
-		hit_stop_duration
+		weapon_stats.calculate_damage(force_magnitude),
+		hit_stop_duration,
+		force_magnitude
 	)
 	
 	can_hit = true

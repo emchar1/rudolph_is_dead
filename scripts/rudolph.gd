@@ -2,7 +2,12 @@ extends RigidBody3D
 
 # PROPERTIES
 
-@export var hp: float = 10000
+signal died
+signal hp_changed(hp: float)
+
+const MAX_HP = 10000
+
+@export var hp: float = MAX_HP
 @onready var nose_mesh = $Head/Face/Nose
 var nose_tween: Tween
 
@@ -33,11 +38,23 @@ func flash_nose(duration: float) -> void:
 func impact(
 	body: RigidBody3D,
 	hit_position: Vector3,
-	force_magnitude: float,
-	_hit_stop_duration: float
+	damage: float,
+	_hit_stop_duration: float,
+	_force_magnitude: float
 ) -> void:
+	if hp <= 0:
+		died.emit()
+		return
+	
+	hp = clampf(hp - damage, 0, MAX_HP)
+	hp_changed.emit(hp)
 	play_hit_sfx(body, GameState.map_3d_to_2d(hit_position))
-	print(force_magnitude)
+	
+	print(
+		"force_magnitude: ", _force_magnitude,
+		", damage: ", damage,
+		", HP: ", hp
+	)
 
 
 func play_hit_sfx(body: RigidBody3D, sfx_pos: Vector2) -> void:

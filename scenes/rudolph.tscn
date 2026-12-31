@@ -11,6 +11,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_4tab5"]
 material = SubResource("ShaderMaterial_8tyvm")
@@ -24,6 +27,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_8tyvm"]
 material = SubResource("ShaderMaterial_u3pco")
@@ -37,6 +43,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_n4x87"]
 material = SubResource("ShaderMaterial_ux1qv")
@@ -50,6 +59,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_ux1qv"]
 material = SubResource("ShaderMaterial_jmk0b")
@@ -63,6 +75,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2lmhc"]
 material = SubResource("ShaderMaterial_lko8m")
@@ -79,6 +94,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_u3pco"]
 material = SubResource("ShaderMaterial_4ospn")
@@ -92,6 +110,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_u3pco"]
 material = SubResource("ShaderMaterial_avmxy")
@@ -106,6 +127,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_lb7rc"]
 material = SubResource("ShaderMaterial_1xxtj")
@@ -120,6 +144,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_jpsmn"]
 material = SubResource("ShaderMaterial_n8cep")
@@ -147,6 +174,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onqr8"]
 material = SubResource("ShaderMaterial_kbcp5")
@@ -164,6 +194,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.12, 0.015, 0.16, 1)
+shader_parameter/faded_color = Color(0.4, 0.29, 0.16, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2lmhc"]
 material = SubResource("ShaderMaterial_vlo32")
@@ -178,6 +211,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.12, 0.015, 0.16, 1)
+shader_parameter/faded_color = Color(0.4, 0.29, 0.16, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_47650"]
 material = SubResource("ShaderMaterial_4tab5")
@@ -191,6 +227,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4tab5"]
 material = SubResource("ShaderMaterial_n4x87")
@@ -205,6 +244,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="TorusMesh" id="TorusMesh_lb7rc"]
 material = SubResource("ShaderMaterial_2lmhc")
@@ -223,6 +265,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_2lmhc"]
 material = SubResource("ShaderMaterial_47650")
@@ -237,6 +282,9 @@ shader_parameter/knit_density = Vector2(48, 64)
 shader_parameter/thread_depth = 0.65
 shader_parameter/fuzz = 0.35
 shader_parameter/variation = 0.18
+shader_parameter/damage_level = 0.0
+shader_parameter/bruise_color = Color(0.22, 0.1, 0.2, 1)
+shader_parameter/faded_color = Color(0.3, 0.23, 0.18, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_u3pco"]
 material = SubResource("ShaderMaterial_lb7rc")

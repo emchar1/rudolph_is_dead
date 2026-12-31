@@ -26,14 +26,15 @@ width = 1152
 height = 648
 fill_to = Vector2(0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
-albedo_color = Color(0.7539839, 0.75398386, 0.75398386, 1)
-metallic = 0.87
-roughness = 0.52
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipki"]
+albedo_color = Color(0, 0.5019608, 0, 1)
+metallic = 0.88
+roughness = 0.25
 
-[sub_resource type="BoxMesh" id="BoxMesh_u3pco"]
-material = SubResource("StandardMaterial3D_lb7rc")
-size = Vector3(0.5, 0.5, 0.5)
+[sub_resource type="SphereMesh" id="SphereMesh_o6xl0"]
+material = SubResource("StandardMaterial3D_tipki")
+radius = 0.25
+height = 0.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3pco"]
 size = Vector3(10, 0.5, 10)
@@ -63,7 +64,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="HangingSetup/Anchor" unique_id=667755555]
-mesh = SubResource("BoxMesh_u3pco")
+mesh = SubResource("SphereMesh_o6xl0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HangingSetup/Anchor" unique_id=1106089311]
 shape = SubResource("BoxShape3D_u3pco")
@@ -86,4 +87,5 @@ transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 
 
 [node name="Hud" parent="." unique_id=1772542350 instance=ExtResource("6_o6xl0")]
 
+[editable path="CameraController"]
 [editable path="HangingSetup/Rope"]
