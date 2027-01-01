@@ -1,4 +1,5 @@
 extends RigidBody3D
+class_name Rudolph
 
 # PROPERTIES
 
@@ -51,7 +52,8 @@ func impact(
 	play_hit_sfx(body, GameState.map_3d_to_2d(hit_position))
 	
 	print(
-		"force_magnitude: ", _force_magnitude,
+		"hit_position: ", hit_position,
+		", force_magnitude: ", _force_magnitude,
 		", damage: ", damage,
 		", HP: ", hp
 	)

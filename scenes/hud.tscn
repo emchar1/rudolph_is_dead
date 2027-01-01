@@ -1,7 +1,36 @@
 [gd_scene format=3 uid="uid://dgxihe1frbdgg"]
 
 [ext_resource type="Script" uid="uid://b01snrdnsl2gd" path="res://scripts/hud.gd" id="1_ahhtf"]
-[ext_resource type="Texture2D" uid="uid://254hluoi3fpj" path="res://assets/images/point.png" id="2_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://dqrwk0xsk3emd" path="res://assets/images/point.png" id="2_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://u352s6wmw4lg" path="res://assets/images/hp_bar.png" id="3_5ysmq"]
+[ext_resource type="FontFile" uid="uid://ctuesx7y802te" path="res://assets/fonts/HennyPenny-Regular.ttf" id="4_6fi6k"]
+
+[sub_resource type="Gradient" id="Gradient_6fi6k"]
+colors = PackedColorArray(0, 0, 0, 1, 0.21050721, 0.21050721, 0.21050721, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lb7rc"]
+gradient = SubResource("Gradient_6fi6k")
+width = 602
+height = 48
+
+[sub_resource type="Gradient" id="Gradient_uo2fv"]
+colors = PackedColorArray(0.81538963, 0.815389, 0.81538904, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jpsmn"]
+gradient = SubResource("Gradient_uo2fv")
+width = 602
+height = 48
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_5ysmq"]
+offsets = PackedFloat32Array(0, 0.99159664)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0.65882355, 0.32941177, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u3pco"]
+gradient = SubResource("Gradient_5ysmq")
+width = 602
+height = 48
+fill_to = Vector2(0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb7rc"]
 metallic = 0.5
@@ -48,7 +77,46 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="HPBar" type="Control" parent="." unique_id=1126116650]
+anchors_preset = 0
+offset_left = 256.0
+offset_top = 8.0
+offset_right = 256.0
+offset_bottom = 8.0
+
+[node name="Background" type="TextureRect" parent="HPBar" unique_id=890435663]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 608.0
+offset_bottom = 54.0
+texture = SubResource("GradientTexture2D_lb7rc")
+
+[node name="Progress" type="TextureRect" parent="HPBar" unique_id=23856984]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 608.0
+offset_bottom = 54.0
+texture = SubResource("GradientTexture2D_jpsmn")
+
+[node name="Bar" type="TextureRect" parent="HPBar" unique_id=345163852]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 608.0
+offset_bottom = 54.0
+texture = SubResource("GradientTexture2D_u3pco")
+
+[node name="Frame" type="TextureRect" parent="HPBar" unique_id=1918175887]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 102.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_5ysmq")
+
 [node name="MouseSprite" type="Node3D" parent="." unique_id=723344270]
+visible = false
 
 [node name="Bat" type="MeshInstance3D" parent="MouseSprite" unique_id=907863992]
 mesh = SubResource("CylinderMesh_oo0fn")
@@ -61,6 +129,97 @@ mesh = SubResource("SphereMesh_5ysmq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 mesh = SubResource("SphereMesh_6fi6k")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2131577153]
+[node name="MouseSprite2D" type="Sprite2D" parent="." unique_id=2131577153]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_oo0fn")
+
+[node name="TimerLabel" type="Label" parent="." unique_id=342405179]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -52.0
+offset_top = 32.0
+offset_right = 52.0
+offset_bottom = 146.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_6fi6k")
+theme_override_font_sizes/font_size = 64
+text = "30"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1361044345]
+one_shot = true
+autostart = true
+ignore_time_scale = true
+
+[node name="Debug" type="Control" parent="." unique_id=792138221]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HPLabel" type="Label" parent="Debug" unique_id=59894156]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 929.0
+offset_right = 1112.0
+offset_bottom = 179.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "10000
+"
+
+[node name="DmgLabel" type="Label" parent="Debug" unique_id=656912357]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 520.0
+offset_right = 152.0
+offset_bottom = 608.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "DMG"
+
+[node name="SpdLabel" type="Label" parent="Debug" unique_id=315380190]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 495.5
+offset_top = 520.0
+offset_right = 616.5
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "SPD"
+
+[node name="CritLabel" type="Label" parent="Debug" unique_id=784308407]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 975.0
+offset_top = 520.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "CRIT"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

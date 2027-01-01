@@ -157,6 +157,7 @@ func _show_damage(damage: float, hit_position: Vector3) -> void:
 	var tween_speed := 1.0
 	var tween = create_tween()
 	
+	tween.set_ignore_time_scale(true)
 	tween.set_parallel()
 	tween.tween_property(damage_label, "modulate:a", 0.0, tween_speed)
 	tween.tween_property(damage_label, "outline_modulate:a", 0.0, tween_speed)
