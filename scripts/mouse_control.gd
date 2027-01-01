@@ -92,6 +92,7 @@ func _apply_force(delta: float) -> void:
 	var damage = weapon_stats.calculate_damage(force_magnitude)
 	
 	_show_damage(damage, hit_pos)
+	_burst_confetti(hit_pos, force)
 	
 	did_hit_rudolph.emit(
 		body,
@@ -172,3 +173,13 @@ func _show_damage(damage: float, hit_position: Vector3) -> void:
 	
 	await tween.finished
 	damage_label.queue_free()
+
+
+func _burst_confetti(hit_pos: Vector3, dir: Vector3) -> void:
+	var confetti := CONFETTI_SCENE.instantiate() as CPUParticles3D
+	
+	if not confetti:
+		return
+	
+	get_tree().current_scene.add_child(confetti)
+	confetti.burst_confetti(hit_pos, dir)

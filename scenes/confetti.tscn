@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://2fbrgljudjko"]
+
+[ext_resource type="Texture2D" uid="uid://b1dpjff2dvlae" path="res://assets/images/stars_atlas_sm.png" id="1_xjk0n"]
+[ext_resource type="Script" uid="uid://bt4rw3brw8rhg" path="res://scripts/confetti.gd" id="2_xejpt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hbhx"]
+atlas = ExtResource("1_xjk0n")
+region = Rect2(44, 4, 16, 16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xejpt"]
+transparency = 1
+no_depth_test = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 0, 1)
+albedo_texture = SubResource("AtlasTexture_2hbhx")
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 16.0
+uv1_scale = Vector3(0.25, 0.25, 1)
+uv1_offset = Vector3(0.688, 0.063, 0)
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_xjk0n"]
+material = SubResource("StandardMaterial3D_xejpt")
+size = Vector2(0.15, 0.15)
+
+[sub_resource type="Curve" id="Curve_e8opl"]
+_data = [Vector2(0, 1), 0.0, -1.4444448, 0, 0, Vector2(1, 0), -4.5878906, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_xejpt"]
+offsets = PackedFloat32Array(0, 0.5902579, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Confetti" type="CPUParticles3D" unique_id=383177540]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_xjk0n")
+gravity = Vector3(0, -3, 0)
+initial_velocity_max = 4.0
+scale_amount_curve = SubResource("Curve_e8opl")
+color_ramp = SubResource("Gradient_xejpt")
+script = ExtResource("2_xejpt")

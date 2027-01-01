@@ -17,6 +17,7 @@ sky_material = SubResource("ProceduralSkyMaterial_jpsmn")
 background_mode = 2
 sky = SubResource("Sky_lb7rc")
 glow_enabled = true
+glow_intensity = 1.0
 
 [sub_resource type="Gradient" id="Gradient_tefeu"]
 colors = PackedColorArray(1, 0, 0.49411765, 1, 0.08235294, 0.85882354, 0, 1)
