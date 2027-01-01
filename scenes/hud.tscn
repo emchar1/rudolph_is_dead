@@ -10,15 +10,24 @@ colors = PackedColorArray(0, 0, 0, 1, 0.21050721, 0.21050721, 0.21050721, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_lb7rc"]
 gradient = SubResource("Gradient_6fi6k")
-width = 602
+width = 604
 height = 48
+
+[sub_resource type="Gradient" id="Gradient_047uy"]
+colors = PackedColorArray(1, 0, 0, 1, 0.7137255, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2lmhc"]
+gradient = SubResource("Gradient_047uy")
+width = 604
+height = 48
+fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Gradient_uo2fv"]
 colors = PackedColorArray(0.81538963, 0.815389, 0.81538904, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jpsmn"]
 gradient = SubResource("Gradient_uo2fv")
-width = 602
+width = 604
 height = 48
 fill_to = Vector2(0, 1)
 
@@ -28,7 +37,7 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0.65882355, 0.32941177, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_u3pco"]
 gradient = SubResource("Gradient_5ysmq")
-width = 602
+width = 604
 height = 48
 fill_to = Vector2(0, 1)
 
@@ -86,25 +95,34 @@ offset_bottom = 8.0
 
 [node name="Background" type="TextureRect" parent="HPBar" unique_id=890435663]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 5.0
 offset_top = 6.0
-offset_right = 608.0
+offset_right = 609.0
 offset_bottom = 54.0
 texture = SubResource("GradientTexture2D_lb7rc")
 
+[node name="LowHP" type="TextureRect" parent="HPBar" unique_id=295690565]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 609.0
+offset_bottom = 54.0
+texture = SubResource("GradientTexture2D_2lmhc")
+
 [node name="Progress" type="TextureRect" parent="HPBar" unique_id=23856984]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 5.0
 offset_top = 6.0
-offset_right = 608.0
+offset_right = 609.0
 offset_bottom = 54.0
 texture = SubResource("GradientTexture2D_jpsmn")
 
 [node name="Bar" type="TextureRect" parent="HPBar" unique_id=345163852]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 5.0
 offset_top = 6.0
-offset_right = 608.0
+offset_right = 609.0
 offset_bottom = 54.0
 texture = SubResource("GradientTexture2D_u3pco")
 

@@ -16,6 +16,7 @@ var nose_tween: Tween
 # FUNCTIONS
 
 func _ready() -> void:
+	apply_central_impulse(Vector3(0.0, 500.0, 0.0))
 	pass
 
 

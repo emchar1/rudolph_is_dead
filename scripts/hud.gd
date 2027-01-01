@@ -4,8 +4,10 @@ extends Control
 
 signal times_up
 const MAX_TIME = 30
+const LOW_HP_FACTOR = 0.25
 
 @onready var flash_rect = $FlashRect
+@onready var hp_low_hp = $HPBar/LowHP
 @onready var hp_progress = $HPBar/Progress
 @onready var hp_bar = $HPBar/Bar
 @onready var mouse_sprite = $MouseSprite
@@ -27,8 +29,19 @@ var elapsed_time: float = 0
 
 # FUNCTIONS
 
+func _ready() -> void:
+	_blink_low_hp()
+
+
 func _process(_delta: float) -> void:
 	mouse_sprite_2d.position = get_viewport().get_mouse_position()
+
+
+func _blink_low_hp() -> void:
+	var tween = create_tween()
+	tween.set_loops(0)
+	tween.tween_property(hp_low_hp, "modulate:a", 1.0, 0.0)
+	tween.tween_property(hp_low_hp, "modulate:a", 0.0, 0.75)
 
 
 func flash_screen(duration: float) -> void:
@@ -62,11 +75,13 @@ func update_values(damage: float, hit_cooldown: float, crit: float) -> void:
 
 
 func update_hp(value: float) -> void:
+	var scale_value := value / Rudolph.MAX_HP
+	
 	hp = value
-	
-	var scale_value := hp / Rudolph.MAX_HP
-	
 	hp_bar.scale.x = scale_value
+	
+	if scale_value < LOW_HP_FACTOR and not hp_low_hp.visible:
+		hp_low_hp.show()
 	
 	if hp_tween:
 		hp_tween.kill()
