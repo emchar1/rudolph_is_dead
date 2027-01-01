@@ -24,6 +24,7 @@ var apply_at_hit_point := true
 var weapon_stats := WeaponStats.new()
 var _mouse_delta := Vector2.ZERO
 var can_hit: bool = false
+var can_apply_force: bool = true
 
 
 # FUNCTIONS
@@ -44,7 +45,8 @@ func _physics_process(delta: float) -> void:
 		get_viewport().get_mouse_position()
 	)
 	
-	_apply_force(delta)
+	if can_apply_force:
+		_apply_force(delta)
 
 
 # HELPER FUNCTIONS

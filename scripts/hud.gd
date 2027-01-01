@@ -59,10 +59,20 @@ func flash_screen(duration: float) -> void:
 
 func _on_timer_timeout() -> void:
 	elapsed_time += game_timer.wait_time
-	timer_label.text = str(MAX_TIME - int(elapsed_time))
+	
+	var remaining_time = MAX_TIME - int(elapsed_time)
+	
+	timer_label.text = str(remaining_time)
 	game_timer.start()
 	
-	if elapsed_time == MAX_TIME:
+	if remaining_time <= 5:
+		timer_label.add_theme_color_override("font_color", Color.YELLOW)
+		
+		if not AudioManager.is_playing(AudioData.AudioKey.CLOCK_TICK):
+			AudioManager.play(AudioData.AudioKey.CLOCK_TICK)
+	
+	if remaining_time <= 0:
+		timer_label.text = "Time's Up!"
 		times_up.emit()
 		game_timer.queue_free()
 

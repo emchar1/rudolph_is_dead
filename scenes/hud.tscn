@@ -23,7 +23,7 @@ height = 48
 fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Gradient_uo2fv"]
-colors = PackedColorArray(0.81538963, 0.815389, 0.81538904, 1, 1, 1, 1, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0.8156863, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jpsmn"]
 gradient = SubResource("Gradient_uo2fv")

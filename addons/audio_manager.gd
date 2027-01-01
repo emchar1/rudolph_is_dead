@@ -13,7 +13,7 @@ func _ready() -> void:
 	prime_audio()
 
 
-# Plays audio for sound (int) at volume, position, and (optional) pitch.
+## Plays audio for sound (int) at volume, position, and (optional) pitch.
 func play(
 	sound: AudioData.AudioKey,
 	volume := 0.0,
@@ -66,7 +66,7 @@ func play(
 	return player
 
 
-# Stops the sound audio.
+## Stops the sound audio.
 func stop(sound: AudioData.AudioKey):
 	if not players.has(sound):
 		return
@@ -78,45 +78,33 @@ func stop(sound: AudioData.AudioKey):
 	players.erase(sound)
 
 
-# Plays sound of type: Music.
-func play_music(music: AudioData.Music):
+## *NEW AND IMPROVED: Plays sound of type: Music.
+func play_music(music: AudioData.Music) -> void:
 	var dict = AudioData.music_map.get(music)
 	
 	if dict == null:
 		return
 	
-	var intro_key = dict.get("intro")
-	var intro_player: AudioStreamPlayer
-	var intro_length: float
+	if current_music != AudioData.Music.NONE:
+		stop_music(current_music)
 	
 	current_music = music
 	
-	if music_timer:
-		music_timer.stop()
-		music_timer.queue_free()
-		music_timer = null
-	
-	music_timer = Timer.new()
+	var intro_key = dict.get("intro")
 	
 	if intro_key != null:
-		intro_player = play(intro_key)
-		intro_length = intro_player.stream.get_length()
-		music_timer.one_shot = true
-		music_timer.wait_time = intro_length
-	
-	add_child(music_timer)
-	
-	var timer = music_timer
-	
-	timer.timeout.connect(func():
-		play(dict["loop"])
-		timer.queue_free()
+		var intro_player := play(intro_key)
 		
-		if music_timer == timer:
-			music_timer = null
-	)
-	
-	timer.start()
+		if intro_player == null:
+			return
+		
+		var on_finished := func():
+			if current_music == music:
+				play(dict["loop"])
+		
+		intro_player.finished.connect(on_finished, CONNECT_ONE_SHOT)
+	else:
+		play(dict["loop"])
 
 
 # Stops the music audio.

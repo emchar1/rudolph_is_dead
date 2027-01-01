@@ -17,7 +17,6 @@ var nose_tween: Tween
 
 func _ready() -> void:
 	apply_central_impulse(Vector3(0.0, 500.0, 0.0))
-	pass
 
 
 func flash_nose(duration: float) -> void:
